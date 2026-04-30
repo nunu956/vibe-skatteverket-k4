@@ -1,4 +1,4 @@
-# vibe-skatteverket-k4
+# fill-k4
 
 Generate Swedish K4 SRU files from Interactive Brokers Activity Statements for import into [Skatteverket](https://www.skatteverket.se/) (Swedish Tax Agency).
 
@@ -17,7 +17,7 @@ A zero-dependency Python CLI tool that parses your IB trade history, converts US
 ## Quick Start
 
 ```bash
-python vibe_tax.py \
+python fill_k4.py \
   -i activity_statement.csv \
   -p "YYYYMMDD-XXXX" \
   -n "First Last"
@@ -36,7 +36,7 @@ Then upload `BLANKETTER.SRU` to Skatteverket:
 ## Usage
 
 ```
-python vibe_tax.py -i <CSV> -p <PERSONNUMMER> -n <NAME> [OPTIONS]
+python fill_k4.py -i <CSV> -p <PERSONNUMMER> -n <NAME> [OPTIONS]
 ```
 
 ### Required Arguments
@@ -60,22 +60,22 @@ python vibe_tax.py -i <CSV> -p <PERSONNUMMER> -n <NAME> [OPTIONS]
 
 **Basic usage (auto-fetches exchange rates):**
 ```bash
-python vibe_tax.py -i trades.csv -p "19850101-1234" -n "Anna Andersson"
+python fill_k4.py -i trades.csv -p "19850101-1234" -n "Anna Andersson"
 ```
 
 **With fixed fallback rate:**
 ```bash
-python vibe_tax.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" --rate 10.45
+python fill_k4.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" --rate 10.45
 ```
 
 **With custom rates CSV (e.g., downloaded from Riksbanken):**
 ```bash
-python vibe_tax.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" --rates-csv riksbank_rates.csv
+python fill_k4.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" --rates-csv riksbank_rates.csv
 ```
 
 **Different tax year and output directory:**
 ```bash
-python vibe_tax.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" -y 2024 -o k4_2024
+python fill_k4.py -i trades.csv -p "19850101-1234" -n "Anna Andersson" -y 2024 -o k4_2024
 ```
 
 ## How to Export Your IB Activity Statement
@@ -105,7 +105,7 @@ Metadata file identifying the taxpayer and file format:
 #DATABESKRIVNING_START
 #PRODUKT SRU
 #SKAPAD 20260430 120000
-#PROGRAM vibe-tax 1.0
+#PROGRAM fill-k4 1.0
 #FILNAMN BLANKETTER.SRU
 #DATABESKRIVNING_SLUT
 #MEDIELEV_START

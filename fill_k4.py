@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-vibe-tax: Generate Swedish K4 SRU files from Interactive Brokers Activity Statement.
+fill-k4: Generate Swedish K4 SRU files from Interactive Brokers Activity Statement.
 
 Parses IB CSV trades, converts USD→SEK using Riksbanken daily rates,
 and outputs INFO.SRU + BLANKETTER.SRU for Skatteverket import.
 
 Usage:
-    python vibe_tax.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Förnamn Efternamn"
-    python vibe_tax.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Namn" --rate 10.45
-    python vibe_tax.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Namn" --rates-csv riksbank.csv
+    python fill_k4.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Förnamn Efternamn"
+    python fill_k4.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Namn" --rate 10.45
+    python fill_k4.py -i activity.csv -p "YYYYMMDD-XXXX" -n "Namn" --rates-csv riksbank.csv
 """
 
 import csv
@@ -109,7 +109,7 @@ def fetch_riksbanken_rates(year):
         f"SEKUSDPMI/{year}-01-01/{year}-12-31"
     )
     try:
-        req = Request(url, headers={"Accept": "application/json", "User-Agent": "vibe-tax/1.0"})
+        req = Request(url, headers={"Accept": "application/json", "User-Agent": "fill-k4/1.0"})
         with urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
 
@@ -304,7 +304,7 @@ def generate_sru(positions, personnummer, namn, inkomstar, output_dir):
         "#DATABESKRIVNING_START",
         "#PRODUKT SRU",
         f"#SKAPAD {ts.replace(' ', ' ')}",
-        "#PROGRAM vibe-tax 1.0",
+        "#PROGRAM fill-k4 1.0",
         "#FILNAMN BLANKETTER.SRU",
         "#DATABESKRIVNING_SLUT",
         "#MEDIELEV_START",
@@ -418,7 +418,7 @@ def main():
         print(f"Error: {args.input} not found")
         sys.exit(1)
 
-    print("vibe-tax: IB → K4 SRU Generator")
+    print("fill-k4: IB → K4 SRU Generator")
     print(f"Tax year: {args.year}  |  Input: {args.input}\n")
 
     # 1. Parse
